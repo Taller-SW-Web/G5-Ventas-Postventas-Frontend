@@ -15,7 +15,7 @@
 .tabla .comentario { position: relative; text-align: center; overflow-wrap: anywhere; }
 .separador { position: absolute; right: 0; bottom: 0; width: 852px; height: 1px; pointer-events: none; }
 .separador img { display: block; }
-.favorable { color: #6a8a00; font-weight: 700; }
+.favorable { color: #4d6600; font-weight: 700; }
 .neutra { color: #9a6400; font-weight: 700; }
 .critica { color: #b0281c; font-weight: 700; }
 .tabla .vacio { padding: 35px 12px; color: var(--mantine-color-ink-4); font-size: 12px; }

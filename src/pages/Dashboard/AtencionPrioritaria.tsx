@@ -42,7 +42,9 @@ export function AtencionPrioritaria() {
     <Paper withBorder radius="md" p="md" h="100%">
       <Group justify="space-between" align="flex-start" mb="xs" wrap="nowrap">
         <div>
-          <Title order={3}>Atención prioritaria</Title>
+          <Title order={2} size="h3">
+            Atención prioritaria
+          </Title>
           <Text size="sm" c="dimmed">
             Reclamos por SLA y expedientes de postventa pendientes
           </Text>
@@ -77,10 +79,10 @@ export function AtencionPrioritaria() {
             <Table verticalSpacing="xs" highlightOnHover>
               <Table.Thead bg="cloud.2">
                 <Table.Tr>
-                  <Table.Th>Código</Table.Th>
+                  {/* Código y fecha en una columna (como Reembolsos) para que la tabla quepa en el panel sin cortar badges. */}
+                  <Table.Th>Código / fecha</Table.Th>
                   <Table.Th>Tipo</Table.Th>
                   <Table.Th>Estado</Table.Th>
-                  <Table.Th>Fecha</Table.Th>
                   <Table.Th>Acción</Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -88,17 +90,27 @@ export function AtencionPrioritaria() {
                 {casos.slice(0, MAXIMO).map((c) => (
                   <Table.Tr key={c.codigo}>
                     <Table.Td>
-                      <Text size="sm" fw={600}>
+                      <Text size="sm" fw={600} style={{ whiteSpace: 'nowrap' }}>
                         {c.codigo}
+                      </Text>
+                      <Text size="xs" c="dimmed">
+                        {dia(c.fecha)}
                       </Text>
                     </Table.Td>
                     <Table.Td>{ETIQUETA_TIPO_CASO[c.tipo]}</Table.Td>
                     <Table.Td>
-                      <Badge color={COLOR_SITUACION[c.situacion]} variant="light" tt="none" radius="xl" size="sm">
+                      <Badge
+                        color={COLOR_SITUACION[c.situacion]}
+                        variant="light"
+                        tt="none"
+                        radius="xl"
+                        size="sm"
+                        // "Próximo a vencer" se cortaba en "Próximo..." en la columna angosta.
+                        styles={{ root: { overflow: 'visible' }, label: { overflow: 'visible' } }}
+                      >
                         {ETIQUETA_SITUACION[c.situacion]}
                       </Badge>
                     </Table.Td>
-                    <Table.Td>{dia(c.fecha)}</Table.Td>
                     <Table.Td>
                       <Button
                         size="xs"

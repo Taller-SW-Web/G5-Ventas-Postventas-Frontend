@@ -15,7 +15,9 @@ function Bloque({ titulo, subtitulo, accion, children }: { titulo: string; subti
     <Paper withBorder radius="md" p="md" h="100%">
       <Group justify="space-between" align="flex-start" mb="md" wrap="nowrap">
         <div>
-          <Title order={3}>{titulo}</Title>
+          <Title order={2} size="h3">
+            {titulo}
+          </Title>
           {subtitulo && (
             <Text size="sm" c="dimmed">
               {subtitulo}
@@ -130,7 +132,7 @@ export function DistribucionPorCanal({ porCanal, canalAplicado, onVerDetalle }: 
                     </Text>
                   </Group>
                 </Group>
-                <Progress value={pct(c.pedidos)} color="signal" size="sm" />
+                <Progress value={pct(c.pedidos)} color="signal" size="sm" aria-label={`${ETIQUETA_CANAL[c.canal]}: ${pct(c.pedidos)}%`} />
               </Stack>
             </Group>
           ))}

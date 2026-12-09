@@ -223,7 +223,9 @@ export function ReclamosPage() {
         <Grid.Col span={{ base: 12, lg: seleccionado ? 7 : 12 }}>
           <Paper withBorder radius="md" p="md">
             <Group justify="space-between" align="flex-start" mb="sm">
-              <Title order={3}>Reclamos</Title>
+              <Title order={2} size="h3">
+                Reclamos
+              </Title>
               <Select
                 aria-label="Orden"
                 data={OPCIONES_ORDEN}

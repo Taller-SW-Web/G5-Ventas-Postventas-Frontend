@@ -149,7 +149,9 @@ function Bloque({ titulo, subtitulo, extra, children }: { titulo: string; subtit
     <Paper withBorder radius="md" p="md" h="100%">
       <Group justify="space-between" align="flex-start" mb="md" wrap="nowrap">
         <div>
-          <Title order={3}>{titulo}</Title>
+          <Title order={2} size="h3">
+            {titulo}
+          </Title>
           <Text size="sm" c="dimmed">
             {subtitulo}
           </Text>
@@ -165,7 +167,7 @@ function Bloque({ titulo, subtitulo, extra, children }: { titulo: string; subtit
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     <Box bg="cloud.2" px="sm" py={6} style={{ borderRadius: 'var(--mantine-radius-md)' }}>
-      <Text size="xs" fw={700} c="orange.7" tt="uppercase">
+      <Text size="xs" fw={700} c="var(--g5-color-texto-acento)" tt="uppercase">
         {etiqueta}
       </Text>
       <Text size="sm" fw={700}>
@@ -359,10 +361,10 @@ function Contenido({ datos, reclamosAbiertos, reclamosError, canalFiltrado }: Co
                           <Table.Tr key={d.name}>
                             <Table.Td>
                               <Text size="sm">{d.name}</Text>
-                              <Progress value={pct} color={d.color} size="sm" mt={4} />
+                              <Progress value={pct} color={d.color} size="sm" mt={4} aria-label={`${d.name}: ${pct}%`} />
                             </Table.Td>
                             <Table.Td ta="right">{entero(d.value)}</Table.Td>
-                            <Table.Td ta="right" c="orange.7" fw={600}>
+                            <Table.Td ta="right" c="var(--g5-color-texto-acento)" fw={600}>
                               {pct}%
                             </Table.Td>
                           </Table.Tr>
