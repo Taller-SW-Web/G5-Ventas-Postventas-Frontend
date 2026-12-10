@@ -9,7 +9,9 @@ export function SeccionComentarios() {
   return (
     <Paper withBorder radius="md" p="md" h="100%">
       <Group justify="space-between" mb="md">
-        <Title order={3}>Comentarios recientes</Title>
+        <Title order={2} size="h3">
+          Comentarios recientes
+        </Title>
         <Button variant="default" size="xs" onClick={() => abrir('comentarios')}>Ver todos</Button>
       </Group>
       <EstadoCarga {...consulta} onReintentar={consulta.recargar}
@@ -25,7 +27,7 @@ export function SeccionComentarios() {
                 <Table.Tr key={fila.pedidoId}>
                   <Table.Td>{fechaCorta(fila.fecha)}</Table.Td>
                   <Table.Td>{etiquetaCanal(fila.canal)}</Table.Td>
-                  <Table.Td><Text size="sm" c={fila.puntuacion >= 4 ? 'green' : fila.puntuacion === 3 ? 'yellow.9' : 'red'}>
+                  <Table.Td><Text size="sm" c={fila.puntuacion >= 4 ? '#1E6B30' : fila.puntuacion === 3 ? '#8A5A00' : 'red.9'}>
                     {fila.puntuacion} ★
                   </Text></Table.Td>
                   <Table.Td ta="center">{fila.comentario}</Table.Td>

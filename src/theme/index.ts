@@ -1,7 +1,15 @@
 // Theme de Mantine derivado de diseno/guia_ux_ui (paleta, tipografía, radios).
 // OJO: los mockups todavía no son finales (guía frontend, advertencia inicial):
 // no hardcodear los 5 colores de KPI del Dashboard; el naranja debe predominar.
-import { createTheme, type MantineColorsTuple } from '@mantine/core';
+import {
+  createTheme,
+  darken,
+  defaultVariantColorsResolver,
+  parseThemeColor,
+  type CSSVariablesResolver,
+  type MantineColorsTuple,
+  type VariantColorsResolver,
+} from '@mantine/core';
 import tabla from './tabla.module.css';
 
 // Escalas de 10 tonos provisionales construidas alrededor del HEX oficial de cada token.
@@ -63,11 +71,49 @@ const cloud: MantineColorsTuple = [
   '#A39E8C',
 ];
 
+// Accesibilidad (WCAG AA, 4.5:1 en texto normal; hallazgos de Lighthouse del 2026-12-09):
+// el texto de las variantes light y subtle (badges, alertas, "Ver todas") usa el tono 9 oscurecido,
+// porque el tono por defecto no llega a 4.5:1 sobre su fondo claro en tamaños pequeños.
+const variantColorResolver: VariantColorsResolver = (input) => {
+  const base = defaultVariantColorsResolver(input);
+  if (input.variant !== 'light' && input.variant !== 'subtle') {
+    return base;
+  }
+  const parsed = parseThemeColor({ color: input.color || input.theme.primaryColor, theme: input.theme });
+  if (!parsed.isThemeColor || !parsed.color) {
+    return base;
+  }
+  return { ...base, color: darken(input.theme.colors[parsed.color][9], 0.35) };
+};
+
+/**
+ * Texto secundario (c="dimmed") con color/text/secondary (ink.4, 5.47:1 sobre blanco y 5.02:1 sobre cloud),
+ * en lugar del gris de Mantine (#868E96, 3.32:1). --g5-color-texto-acento: naranja oscuro para texto
+ * (5.18:1 sobre blanco); orange.7 queda para fondos, bordes y gráficos.
+ */
+export const cssVariablesResolver: CSSVariablesResolver = () => ({
+  variables: { '--g5-color-texto-acento': '#C2410C' },
+  light: { '--mantine-color-dimmed': '#6E695D' },
+  dark: {},
+});
+
+const ETIQUETA_CONTROL_PAGINA = {
+  first: 'Primera página',
+  previous: 'Página anterior',
+  next: 'Página siguiente',
+  last: 'Última página',
+} as const;
+
 export const theme = createTheme({
   // color/action/primary = orange.7 (#F76707)
   primaryColor: 'orange',
   primaryShade: 7,
   autoContrast: true,
+  // Con 0.25 el naranja de acción (luminancia 0.29) lleva texto ink en vez de blanco: 5.82:1 contra 3.04:1
+  // (combinaciones-contraste.md: el botón principal no usa texto blanco).
+  luminanceThreshold: 0.25,
+  black: '#1B1812',
+  variantColorResolver,
   colors: { volt, signal, ink, cloud },
 
   // Tipografía: Inter para cuerpo, Oswald para títulos (ver src/theme/global.css)
@@ -109,7 +155,13 @@ export const theme = createTheme({
     Modal: { defaultProps: { radius: 'lg', centered: true } },
     Badge: { defaultProps: { radius: 'xl' } },
     // La página activa se marca con fondo oscuro (Mockups 02 y 04, sección de paginación)
-    Pagination: { defaultProps: { color: 'ink.9' } },
+    // Las flechas solo tienen un ícono: sin aria-label el lector de pantalla las anuncia como "botón".
+    Pagination: {
+      defaultProps: {
+        color: 'ink.9',
+        getControlProps: (control: keyof typeof ETIQUETA_CONTROL_PAGINA) => ({ 'aria-label': ETIQUETA_CONTROL_PAGINA[control] }),
+      },
+    },
     // Cabecera de tabla con fondo cloud-subtle (Mockups 02 a 04)
     Table: { classNames: { thead: tabla.thead, th: tabla.th } },
   },

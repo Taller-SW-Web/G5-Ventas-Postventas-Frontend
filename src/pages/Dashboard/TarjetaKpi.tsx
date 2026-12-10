@@ -27,6 +27,9 @@ function textoVariacion(variacion: number, unidad: '%' | 'pp' | 'pts'): string {
   return `${signo}${Math.abs(redondeada).toLocaleString('es-PE')}${unidad === '%' ? '%' : ` ${unidad}`}`;
 }
 
+/** Sin esto la variación se recortaba a "–.." cuando la categoría ocupaba el ancho de la tarjeta. */
+const BADGE_SIN_CORTE = { root: { flexShrink: 0, overflow: 'visible' }, label: { overflow: 'visible' } } as const;
+
 export function TarjetaKpi({
   categoria,
   titulo,
@@ -59,12 +62,12 @@ export function TarjetaKpi({
           </Text>
         </Center>
         <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
-          <Group justify="space-between" wrap="nowrap" gap="xs">
-            <Text size="xs" fw={700} c="orange.7" tt="uppercase">
+          <Group justify="space-between" wrap="wrap" gap={4}>
+            <Text size="xs" fw={700} c="var(--g5-color-texto-acento)" tt="uppercase">
               {categoria}
             </Text>
             {disponible && variacion !== null && (
-              <Badge variant="light" color={colorVariacion} size="sm" tt="none">
+              <Badge variant="light" color={colorVariacion} size="sm" tt="none" styles={BADGE_SIN_CORTE}>
                 {textoVariacion(variacion, unidad)}
               </Badge>
             )}

@@ -11,12 +11,12 @@ import '@mantine/dates/styles.css';
 import '@mantine/charts/styles.css';
 import './theme/global.css';
 
-import { theme } from './theme';
+import { cssVariablesResolver, theme } from './theme';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MantineProvider theme={theme} defaultColorScheme="light">
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} defaultColorScheme="light">
       <DatesProvider settings={{ locale: 'es' }}>
         <Notifications position="top-right" />
         <App />

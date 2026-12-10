@@ -1,10 +1,10 @@
 .contenido { min-height: 558px; }
 .resumen { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 18px; margin-top: 16px; }
 .promedio { height: 148px; padding: 14px 18px; border-radius: 14px; background: #fff0e4; }
-.etiqueta { margin: 0; color: var(--mantine-color-orange-7); font-size: 8.5px; font-weight: 700; line-height: 18px; text-transform: uppercase; }
+.etiqueta { margin: 0; color: var(--g5-color-texto-acento); font-size: 8.5px; font-weight: 700; line-height: 18px; text-transform: uppercase; }
 .valor { margin: 4px 0 7px; font-size: 30px; font-weight: 700; line-height: 42px; }
 .avance { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; color: var(--mantine-color-ink-4); font-size: 8.4px; line-height: 16px; }
-.avance strong { color: var(--mantine-color-orange-7); font-size: 11px; }
+.avance strong { color: var(--g5-color-texto-acento); font-size: 11px; }
 .progresoPromedio { background: white; }
 .distribucion { height: 148px; padding: 9px 15px; border: 1px solid var(--mantine-color-cloud-6); border-radius: 12px; }
 .subtitulo { margin: 0 0 7px; font-size: 10.2px; font-weight: 600; line-height: 20px; }
@@ -20,7 +20,7 @@
 .trazabilidad dd { margin: 0; color: var(--mantine-color-ink-4); font-size: 8.4px; line-height: 14px; }
 .reglas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .reglas li { display: flex; align-items: center; gap: 10px; min-height: 24px; }
-.reglas li > span { display: grid; flex: 0 0 24px; height: 24px; place-items: center; border-radius: 50%; background: #fff0e4; color: var(--mantine-color-orange-7); font-size: 8.5px; font-weight: 700; }
+.reglas li > span { display: grid; flex: 0 0 24px; height: 24px; place-items: center; border-radius: 50%; background: #fff0e4; color: var(--g5-color-texto-acento); font-size: 8.5px; font-weight: 700; }
 .reglas p { margin: 0; font-size: 8.6px; line-height: 15px; }
 .vacio { color: var(--mantine-color-ink-4); font-size: 11px; }
 

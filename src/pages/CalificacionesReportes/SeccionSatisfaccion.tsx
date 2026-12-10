@@ -9,7 +9,9 @@ export function SeccionSatisfaccion() {
   return (
     <Paper withBorder radius="md" p="md" h="100%">
       <Group justify="space-between" mb="md">
-        <Title order={3}>Satisfacción del cliente</Title>
+        <Title order={2} size="h3">
+          Satisfacción del cliente
+        </Title>
         <Button variant="default" size="xs" onClick={() => abrir('satisfaccion')}>Ver detalle</Button>
       </Group>
       <EstadoCarga {...consulta} onReintentar={consulta.recargar}
