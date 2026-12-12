@@ -174,7 +174,7 @@ export function DevolucionesPage() {
   const tablaSolicitudes = (
     <Paper withBorder radius="md" p="md" shadow="xs">
       <Group justify="space-between" mb="md" wrap="wrap">
-        <Title order={3} size="h4" ff="Oswald, sans-serif" tt="uppercase">
+        <Title order={2} size="h4" ff="Oswald, sans-serif" tt="uppercase">
           Solicitudes de devolución y cambio
         </Title>
         <Select

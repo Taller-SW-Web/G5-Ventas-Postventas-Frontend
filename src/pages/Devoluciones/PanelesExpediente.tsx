@@ -26,7 +26,7 @@ export function TarjetaPanel({
   return (
     <Paper withBorder radius="md" p="md" shadow="xs">
       <Group justify="space-between" wrap="nowrap" mb={6}>
-        <Title order={3} size="h4" ff="Oswald, sans-serif" tt="uppercase">
+        <Title order={2} size="h4" ff="Oswald, sans-serif" tt="uppercase">
           {titulo}
         </Title>
         {accion}

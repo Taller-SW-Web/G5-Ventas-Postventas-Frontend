@@ -128,7 +128,7 @@ export function IngresarPage() {
   }
 
   return (
-    <Center mih="100vh" p="md" bg="gray.0">
+    <Center component="main" mih="100vh" p="md" bg="gray.0">
       <Paper withBorder shadow="md" radius="md" p="xl" maw={460} w="100%">
         {!paso2fa ? (
           <form onSubmit={manejarInicioSesion}>

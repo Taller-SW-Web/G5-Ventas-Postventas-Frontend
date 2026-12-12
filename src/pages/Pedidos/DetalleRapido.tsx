@@ -30,7 +30,7 @@ export function DetalleRapido({ pedido, onCerrar }: DetalleRapidoProps) {
   return (
     <Card p="md" shadow="xs" aria-label="Detalle rápido">
       <Group justify="space-between" wrap="nowrap">
-        <Title order={3} size="h4">
+        <Title order={2} size="h4">
           Detalle rápido
         </Title>
         <ActionIcon variant="subtle" color="gray" onClick={onCerrar} aria-label="Cerrar detalle rápido">

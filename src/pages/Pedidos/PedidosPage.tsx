@@ -273,7 +273,7 @@ export function PedidosPage() {
           <Paper withBorder radius="md" p="md" shadow="xs">
             <Group justify="space-between" mb="md" wrap="wrap">
               <div>
-                <Title order={3} size="h4">
+                <Title order={2} size="h4">
                   Listado de pedidos
                 </Title>
                 <Text size="sm" c="dimmed">
