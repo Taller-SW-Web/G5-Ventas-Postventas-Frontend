@@ -76,12 +76,17 @@ const cloud: MantineColorsTuple = [
 // porque el tono por defecto no llega a 4.5:1 sobre su fondo claro en tamaños pequeños.
 const variantColorResolver: VariantColorsResolver = (input) => {
   const base = defaultVariantColorsResolver(input);
-  if (input.variant !== 'light' && input.variant !== 'subtle') {
+  if (input.variant !== 'light' && input.variant !== 'subtle' && input.variant !== 'outline') {
     return base;
   }
   const parsed = parseThemeColor({ color: input.color || input.theme.primaryColor, theme: input.theme });
   if (!parsed.isThemeColor || !parsed.color) {
     return base;
+  }
+  // outline ("Iniciar anulación"): el texto naranja orange.7 daba 3.04:1 sobre blanco y 2.79:1 sobre cloud
+  // (Lighthouse del 2026-12-12); el borde conserva el tono de acción.
+  if (input.variant === 'outline') {
+    return { ...base, color: darken(input.theme.colors[parsed.color][9], 0.2) };
   }
   return { ...base, color: darken(input.theme.colors[parsed.color][9], 0.35) };
 };
@@ -93,7 +98,8 @@ const variantColorResolver: VariantColorsResolver = (input) => {
  */
 export const cssVariablesResolver: CSSVariablesResolver = () => ({
   variables: { '--g5-color-texto-acento': '#C2410C' },
-  light: { '--mantine-color-dimmed': '#6E695D' },
+  // El placeholder del selector de fechas (#ADB5BD) daba 1.8:1 sobre el fondo del filtro de Pedidos.
+  light: { '--mantine-color-dimmed': '#6E695D', '--mantine-color-placeholder': '#6E695D' },
   dark: {},
 });
 

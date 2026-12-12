@@ -392,7 +392,7 @@ export function AnulacionesPage() {
           <Paper p="md" radius="md" withBorder shadow="xs">
             <Group justify="space-between" mb="md" wrap="wrap">
               <div>
-                <Title order={3} size="h4">
+                <Title order={2} size="h4">
                   Solicitudes de anulación
                 </Title>
                 <Text size="sm" c="dimmed">
@@ -520,7 +520,7 @@ export function AnulacionesPage() {
             <Stack gap="md">
               <Card p="md" shadow="xs">
                 <Group justify="space-between" wrap="nowrap">
-                  <Title order={3} size="h4">
+                  <Title order={2} size="h4">
                     Detalle de solicitud
                   </Title>
                   <ActionIcon variant="subtle" color="gray" onClick={() => setIdSeleccionado(null)} aria-label="Cerrar detalle">
@@ -552,7 +552,7 @@ export function AnulacionesPage() {
               </Card>
 
               <Card p="md" shadow="xs">
-                <Title order={3} size="h4">
+                <Title order={2} size="h4">
                   Resultado / efectos
                 </Title>
                 <Divider my="sm" />
@@ -565,7 +565,7 @@ export function AnulacionesPage() {
               </Card>
 
               <Card p="md" shadow="xs">
-                <Title order={3} size="h4">
+                <Title order={2} size="h4">
                   Acciones disponibles
                 </Title>
                 <Divider my="sm" />

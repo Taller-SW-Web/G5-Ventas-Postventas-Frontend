@@ -101,7 +101,7 @@ function Tarjeta({ etiqueta, icono, color, children }: { etiqueta: string; icono
 function Seccion({ titulo, icono, color, children }: { titulo: string; icono?: Icon; color?: string; children: ReactNode }) {
   return (
     <Card withBorder radius="md" p="md" shadow="xs" h="100%">
-      <Title order={3} size="h4">
+      <Title order={2} size="h4">
         {titulo}
       </Title>
       <Divider my="sm" />
