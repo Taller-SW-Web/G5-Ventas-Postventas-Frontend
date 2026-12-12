@@ -16,7 +16,7 @@ import {
   Text,
   Title,
 } from '@mantine/core';
-import { cerrarSesion, sesionActual } from '@/services/auth';
+import { cerrarSesion } from '@/services/auth';
 import { listarMisPedidos } from '@/services/pedidos';
 import type { PedidoResumen } from '@/types/pedido';
 
@@ -32,7 +32,6 @@ const COLORES_ESTADO: Record<string, string> = {
 
 export function MisPedidosPage() {
   const navegar = useNavigate();
-  const sesion = sesionActual();
 
   const [pedidos, setPedidos] = useState<PedidoResumen[]>([]);
   const [cargando, setCargando] = useState(true);
@@ -64,14 +63,14 @@ export function MisPedidosPage() {
   }
 
   return (
-    <Container size="md" py="xl">
+    <Container component="main" size="md" py="xl">
       <Stack gap="lg">
         {/* Cabecera de la vista del cliente */}
         <Group justify="space-between" align="center">
           <div>
             <Title order={2} c="blue.9">Mis Pedidos</Title>
             <Text size="sm" c="dimmed">
-              Historial de tus compras realizadas en la plataforma (Usuario: {sesion.usuarioId || 'Cliente'})
+              Historial de tus compras realizadas en la plataforma
             </Text>
           </div>
           <Button variant="light" color="red" size="xs" onClick={handleCerrarSesion}>
